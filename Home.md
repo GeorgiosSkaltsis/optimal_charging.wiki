@@ -5,7 +5,6 @@ The task of optimal charging of an EV can be formulated as a Linear Programming 
 - a multi-objective optimization scheme that finds a trade-off between cost-optimal and fast-as-possible,
 - an example for Vehicle-to-Grid (V2G) charging strategy.
 
-[[_TOC_]]
 
 ## Electric Vehicle model
 With respect to charging, an EV behaves as a battery storage. As a result, the parameters that describe its charging behavior are the maximum storage capacity $`E_{max}^{ess}`$, the maximum charging power $`P_{max}^{ess}`$, the charging loss rates $`\eta_{in}`$ and $`\eta_{out}`$ and the minimum state of charge $`SOC_{min}`$. The charging behavior is modeled by the following constraints.
@@ -31,10 +30,12 @@ P_{t}^{e s s, in} \leq P_{max}^{ess},\\
 P_{t}^{e s s, in}; E_{t}^{e s s} \geq 0,
 ```
 where $`p_t`$ denotes the forecasted electricity price for each time slot. It should be noted that in this case V2G is not considered and for that $`P_{t}^{e s s, out}`$ is not included in the constraints of the EV model. Assume that the forecasted prices in the real-time market are the ones illustrated in the following figure.
-![prices](uploads/e1372c44a280662dcae64dce55a56bb9/prices.png)
+![prices](https://user-images.githubusercontent.com/25156570/158619424-c19f66f0-d16d-4578-b768-68587d8e7948.png)
+
 
 Then, for an EV with parameters $`E_{max}^{ess}=15kWh`$, $`P_{max}^{ess}=9kW`$, $`\eta_{in}=0.9`$, $`E_{0}^{e s s}=4.5kWh`$ that aims to go fully charged within 4 hours, that is $`T=16`$ since time resolution is 15 minutes, the cost-optimal charging policy is the one illustrated in the following figure.
-![cost_optimal](uploads/491c3a96fcb3d2ab5c9d0fcb20c2f7aa/cost_optimal.png)
+![cost_optimal](https://user-images.githubusercontent.com/25156570/158619451-8992d20f-4059-4dae-923f-2f364f82ebe9.png)
+
 
 As expected, it can be noticed that the EV charges, that is $`P_{t}^{e s s, i n}`$ is positive, at the time slots in which electricity prices are expected to be cheap. For this case, the duration of charging is 225 minutes and the electricity cost is equal to $`0.83`$ euros.
 
@@ -52,7 +53,8 @@ P_{t}^{e s s, in} \leq P_{max}^{ess},\\
 P_{t}^{e s s, in}; E_{t}^{e s s} \geq 0,
 ```
 and the resulting charging policy, considering initial parameters to be same as previously, turns out to be as illustrated in the following figure, with total charging period being 90 minutes and electricity cost equal to $`1.45`$ euros.
-![minimum_time](uploads/d8c76e75da9a4db2224cffa0a349ee2b/minimum_time.png)
+![minimum_time](https://user-images.githubusercontent.com/25156570/158619516-597df812-60fd-401f-93d5-969e6fdafd3d.png)
+
 
 
 ## Multi-objective charging policy
@@ -79,7 +81,8 @@ num = max_number_of_intervals
 auxiliary_array = np.arange(0,num) * step + offset # p_virtual_t prices
 ```
 and with charging parameters being as described previously, the charging policy for multi-objective optimization is as presented in the following figure, with total charging period being 135 minutes and electricity cost equal to $`1.07`$ euros. 
-![multi_objective](uploads/f31ce19ec6da2aa1496a6936ebebb971/multi_objective.png)
+![multi_objective](https://user-images.githubusercontent.com/25156570/158619551-10b0a6d6-872a-4c8e-917e-1ae15380e5db.png)
+
 
 ## V2G smart charging
 
@@ -95,18 +98,14 @@ P_{t}^{e s s, in} \leq P_{max}^{ess}; P_{t}^{e s s, out} \leq P_{max}^{ess},\\
 P_{t}^{e s s, in};P_{t}^{e s s, out}; E_{t}^{e s s} \geq 0,
 ```
 with $`\alpha=1.0`$. Assuming that $`\eta_{out}=0.9`$ and considering the same forecasted prices $`p_t`$ as before, the V2G optimization is as presented in the following figure. 
-![v2g](uploads/feba9e6a178c3d6770ee1d49afaa1466/v2g.png)
+![v2g](https://user-images.githubusercontent.com/25156570/158619582-abd745f1-7432-4515-87a9-c1ce841a3d95.png)
+
 The corresponding charging period is 240 minutes, that is 4 hours as expected, and the electricity cost is equal to $`0.4`$ euros. Naturally, for longer charging periods the V2G strategy will result to profits. It should be noted that if selling and buying prices to and from the grid are different then the objective function should be expressed as $`\sum_{t=1}^{T} \left[ P_{t}^{e s s, i n}  \cdot p^{buying}_t - P_{t}^{e s s, out} \cdot p^{selling}_t \right]`$.
 
 ## Comparison
 
 In the following figure one can see a comparison between the different charging policies presented previously, together with the corresponding charging periods and costs of electricity.
-![comparison](uploads/75edd83b766b6910348a85d4f3ad9541/comparison.png)
+![comparison](https://user-images.githubusercontent.com/25156570/158619628-c28b4111-afcf-4876-afcd-2afc8de03346.png)
 
 
-![comparison](https://user-images.githubusercontent.com/25156570/158619091-10d39700-eb10-4d06-9cb7-76f57d4d746a.png)
-![cost_optimal](https://user-images.githubusercontent.com/25156570/158619099-47c5f76a-f545-4d94-bae7-0bd725a8f87f.png)
-![minimum_time](https://user-images.githubusercontent.com/25156570/158619103-5643ccf1-1ccf-4874-8743-4493aa2913e4.png)
-![multi_objective](https://user-images.githubusercontent.com/25156570/158619107-18bdb94f-8499-4d92-97aa-8a9db7f820ae.png)
-![prices](https://user-images.githubusercontent.com/25156570/158619108-549944f5-c614-4678-869b-b3bbe2cd9bdc.png)
-![v2g](https://user-images.githubusercontent.com/25156570/158619109-258d6880-d3bb-492e-bf28-f030ae5f1485.png)
+
