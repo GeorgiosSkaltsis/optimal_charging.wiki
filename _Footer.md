@@ -1,1 +1,0 @@
-Just an example of a footer
