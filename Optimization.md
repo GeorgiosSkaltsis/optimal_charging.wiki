@@ -4,7 +4,7 @@ Optimization is about how to do things in the best possible manner. It is useful
 
 ## Mathematical framework
 In any type of optimization there are some basic features which are
-- f or f(x): The objective function, which expresses the quantity to be optimized.
+- $`f`$ or `f(x)`: The objective function, which expresses the quantity to be optimized.
 - x: The decision variables that need to be fine tuned in order to find the optimal value for f(x).
 - h(x)=0: Equality constraints, that restrict the solution to a certain subset of decisions' space.
 - g(x)<=0: Inequality constraints, that also restrict the solution to a certain allowed region of the decisions' space.
